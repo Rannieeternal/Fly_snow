@@ -1,0 +1,35 @@
+# =============================================================================
+# 反诈助手系统 — Python 依赖
+# 安装方式: pip install -r requirements.txt
+# =============================================================================
+
+# --- Web 框架 ---
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0    # standard 含 websockets（WebSocket 支持）
+pydantic>=2.0.0
+python-multipart>=0.0.5
+
+# --- 智能体编排 ---
+langgraph>=0.1.0
+
+# --- OCR 识别 ---
+paddleocr>=2.7.0
+paddlepaddle-gpu>=2.5.0      # 仅 CPU 环境改用 paddlepaddle>=2.5.0
+
+# --- 语音识别 ---
+funasr>=1.0.0
+
+# --- 向量检索 ---
+sentence-transformers>=2.0.0
+qdrant-client>=1.10.0
+
+# --- LLM 调用 ---
+requests>=2.28.0
+
+# --- 图像 / 音频 ---
+Pillow>=10.0.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# --- 测试 ---
+pytest>=7.0.0
