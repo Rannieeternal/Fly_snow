@@ -1,0 +1,1152 @@
+{
+  "project": {
+    "name": "anti_fraud_phase1",
+    "owner": "飞行雪绒队",
+    "timezone": "Asia/Shanghai",
+    "target_latency_ms": 10000,
+    "notes": ""
+  },
+  "fraud_taxonomy": [
+    {
+      "fraud_type": "冒充网购客服诈骗",
+      "description": "诈骗分子通过非法途径获取受害人购物信息后，冒充电商平台或物流快递客服，谎称受害人网购商品出现质量问题、快递丢失需要理赔或因商品违规被下架需重新激活店铺等，诱导受害人提供银行卡和手机验证码等信息，并通过共享屏幕或下载APP等方式逃避正规平台监管，从而诱骗受害人转账汇款。此类诈骗的受骗人群多为电商平台的网购消费者或店铺经营者。",
+      "boundary_in": [
+        "商品质量问题",
+        "快递丢失理赔",
+        "重新激活店铺",
+        "共享屏幕",
+        "下载指定APP",
+        "验证码",
+        "银行卡"
+      ],
+      "boundary_out": [
+        "真实官方客服已验证工单"
+      ]
+    },
+    {
+      "fraud_type": "虚假购物服务类诈骗",
+      "description": "诈骗分子在微信群、朋友圈、网购平台或其他网站发布低价打折、海外代购、0元购物等虚假广告，以及代写论文、私家侦探、跟踪定位等特殊服务广告。与受害人联系后，诱导其通过微信、QQ等社交软件私下沟通，并以不走平台更方便、可节省手续费等为由要求私下转账。付款后再以关税、定金、交易税、手续费等借口要求继续转账，最终拉黑失联。",
+      "boundary_in": [
+        "低价打折",
+        "海外代购",
+        "0元购物",
+        "厂家直销",
+        "名贵白酒",
+        "代写论文",
+        "私家侦探",
+        "跟踪定位"
+      ],
+      "boundary_out": [
+        "正规平台内交易并可追踪订单"
+      ]
+    },
+    {
+      "fraud_type": "冒充公检法人员诈骗",
+      "description": "诈骗分子冒充公检法机关、政府部门等工作人员，通过电话、微信、QQ等与受害人取得联系，以受害人涉嫌洗钱、非法出入境、快递藏毒、护照有问题等为由进行威胁、恐吓，要求配合调查并严格保密，同时向受害人出示逮捕证、通缉令、财产冻结书等虚假法律文书，以增加可信度。为阻断受害人与外界联系，诈骗分子通常要求其到宾馆等封闭空间配合工作，诱骗其将所有资金转移至所谓“安全账户”，从而实施诈骗。此类诈骗的受骗人群多为普通公民，尤其是老年人和缺乏法律常识的人群。",
+      "boundary_in": [
+        "安全账户",
+        "涉嫌洗钱",
+        "通缉令",
+        "财产冻结书",
+        "远程笔录",
+        "严格保密",
+        "公安局",
+        "警察局",
+        "警局",
+        "刑事案件",
+        "立案调查",
+        "协助调查",
+        "资金调查",
+        "指定账户",
+        "转入指定账户"
+      ],
+      "boundary_out": [
+        "线下真实办案流程通知"
+      ]
+    },
+    {
+      "fraud_type": "冒充领导、熟人类诈骗",
+      "description": "诈骗分子使用受害人领导、熟人或孩子老师的照片、姓名等信息“包装”社交帐号，以“假冒”的身份添加受害人为好友，或将其拉入微信聊天群。随后，诈骗分子以领导、熟人身份对受害人嘘寒问暖表示关心，或模仿领导、老师等人语气骗取受害人信任。再以有事不方便出面、不方便接听电话等理由要求受害人向指定账户转账，并以时间紧迫等借口不断催促受害人尽快转账，从而实施诈骗",
+      "boundary_in": [
+        "领导让我转账",
+        "老师让我转账",
+        "工作群",
+        "工程款",
+        "不方便接电话",
+        "帮我垫一下"
+      ],
+      "boundary_out": [
+        "线下熟人真实沟通"
+      ]
+    },
+    {
+      "fraud_type": "冒充银行工作人员诈骗",
+      "description": "诈骗分子通过冒充银行、金融机构客服人员，谎称受害人之前开通过微信、支付宝、京东等平台的百万保障、金条、白条等服务，或申请校园贷、助学贷等账号未及时注销，或信用卡、花呗、借呗等信用支付类工具存在不良记录，需要注销相关服务、账号或消除相关记录，否则会严重影响个人征信。随后，诈骗分子以消除不良征信记录、验证流水等为由，诱导受害人在网络贷款平台或互联网金融APP进行贷款，并转到其指定的账户，从而骗取钱财。",
+      "boundary_in": [
+        "百万保障",
+        "银保监会",
+        "校园贷",
+        "助学贷",
+        "影响征信",
+        "消除不良记录"
+      ],
+      "boundary_out": [
+        "线下真实银行通知"
+      ]
+    },
+    {
+      "fraud_type": "网络贷款诈骗",
+      "description": "不法分子开发冒牌贷款网站或app，再以短信、广告等形式广撒网，引人中招。一旦有受害者下载注册，不法分子会在关键处添加链接，将银行卡号、密码等重要信息，窃入囊中。常以无抵押、无担保、低利息等话术诱导受害者注册软件进行贷款，然后骗子往往会以你流水不够，要刷流水或者需要交纳会员费，手续费等各种借口，让你转钱给他，进而形成诈骗。",
+      "boundary_in": [
+        "无抵押",
+        "免征信",
+        "低利息",
+        "快速放贷",
+        "贷款APP",
+        "保证金",
+        "验证流水"
+      ],
+      "boundary_out": [
+        "真实贷款平台已验证工单"
+      ]
+    },
+    {
+      "fraud_type": "银行卡租借、跑分类诈骗",
+      "description": "诈骗分子以线上助理、广告投放结算、代付代收、刷流水兼职等名义，诱导受害人提供自己的银行卡、微信或支付宝账户用于汇款回款、过账走账，并要求登记报表、随时在线、日结工资。实质上多为跑分洗钱、违法资金中转或协助电诈转移赃款。",
+      "boundary_in": [
+        "线上助理",
+        "银行卡",
+        "汇款",
+        "回款",
+        "过账",
+        "广告费",
+        "报表",
+        "日结工资",
+        "不走公司付款流程",
+        "保持在线"
+      ],
+      "boundary_out": [
+        "公司对公账户的正规财务岗位并完成线下实名入职"
+      ]
+    },
+    {
+      "fraud_type": "兼职刷单诈骗",
+      "description": "被动型诈骗，通常受害人会在招聘平台看到刷单兼职的招聘信息，骗子以高额佣金为诱饵，要求受害人先垫付货款或提供银行卡信息，之后受害人不仅无法获得佣金，还可能遭受财产损失。",
+      "boundary_in": [
+        "刷单兼职",
+        "高额佣金",
+        "点赞返佣",
+        "做任务返现",
+        "先垫付",
+        "连单任务",
+        "直播打榜",
+        "投票打榜",
+        "直播PK",
+        "刷票",
+        "完成一次一返",
+        "返还100元",
+        "赚20元"
+      ],
+      "boundary_out": [
+        "线下真实兼职沟通且不应涉及刷单"
+      ]
+    },
+    {
+      "fraud_type": "虚假网络投资理财类诈骗",
+      "description": "博取受害者信任的诈骗，骗子通过社交平台与受害人建立联系，获取信任后提出自己有投资理财项目，稳赚不赔，诱导受害人投入大量资金，最终导致受害人财产损失。",
+      "boundary_in": [
+        "稳赚不赔",
+        "高额回报",
+        "内幕消息",
+        "导师带单",
+        "投资群",
+        "直播荐股"
+      ],
+      "boundary_out": [
+        "正规线下投资理财沟通"
+      ]
+    },
+    {
+      "fraud_type": "网络游戏产品虚假交易类诈骗",
+      "description": "诈骗分子在社交、游戏平台发布买卖网络游戏账号、道具、点卡的广告，或免费低价获取游戏道具、参加抽奖活动等相关信息。待受害人与其主动接触后，诈骗分子以私下交易更便宜、更方便为由，诱导受害人绕过正规平台与其进行私下交易；或要求受害人添加所谓的客服账号参加抽奖活动，并以操作失误、等级不够等为由，要求受害人支付“注册费”“解冻费”“会员费”，得手后便将受害人拉黑。",
+      "boundary_in": [
+        "游戏账号",
+        "游戏道具",
+        "游戏点卡",
+        "游戏装备",
+        "游戏皮肤",
+        "抽奖活动",
+        "免费领取道具"
+      ],
+      "boundary_out": [
+        "正规平台交易"
+      ]
+    },
+    {
+      "fraud_type": "婚恋、交友类诈骗",
+      "description": "诈骗分子通过网络收集大量“白富美”“高富帅”自拍、生活照，按照剧本打造不同的身份形象，然后在婚恋、交友网站发布个人信息。诈骗分子通过社交软件与受害人建立联系后，用照片和预先设计的虚假身份骗取受害人信任，并长期经营与受害人建立的恋爱关系。随后，诈骗分子以遭遇变故急需用钱、帮助项目资金周转等为由向受害人索要钱财，并根据受害人财力情况不断变换理由要求其转账，直至受害人发觉被骗。",
+      "boundary_in": [
+        "婚恋平台",
+        "高富帅",
+        "白富美",
+        "恋爱关系后借钱",
+        "见面保证金",
+        "感情账户解冻"
+      ],
+      "boundary_out": [
+        "提供线下见面、出示真实证件等可验证身份的沟通"
+      ]
+    },
+    {
+      "fraud_type": "裸聊敲诈类诈骗",
+      "description": "「裸聊」詐騙是诈骗分子假扮異性與受害人交友，以裸聊為誘餌，錄下受害者裸露畫面，然後以散播影片或照片為威脅，勒索金錢。受害者往往因羞恥與恐懼而匆忙付款，但影片仍可能公開，甚至成為反覆剝削的工具。",
+      "boundary_in": [
+        "裸聊",
+        "私密视频",
+        "录屏保存",
+        "不给钱就发给通讯录",
+        "曝光视频"
+      ],
+      "boundary_out": [
+        "线下面对面沟通"
+      ]
+    }
+  ],
+  "perception_agent": {
+    "input_channels": {
+      "chat_text": true,
+      "asr_text": true,
+      "ocr_text": true,
+      "visual_tags": true
+    },
+    "required_output_fields": [
+      "session_id",
+      "event_id",
+      "timestamp",
+      "sources",
+      "chat_text",
+      "asr_text",
+      "ocr_text",
+      "visual_tags",
+      "entities",
+      "risk_hints",
+      "raw_refs"
+    ],
+    "entity_schema": {
+      "money": [
+        "299元",
+        "1314元",
+        "500元",
+        "1000元",
+        "520元"
+      ],
+      "sensitive": [
+        "验证码",
+        "支付密码",
+        "银行卡号后四位",
+        "身份证号",
+        "银行卡密码"
+      ],
+      "platform": [
+        "微信",
+        "支付宝",
+        "京东",
+        "淘宝",
+        "抖音",
+        "拼多多",
+        "美团"
+      ],
+      "account": [
+        "银行卡号",
+        "银行卡尾号",
+        "手机号",
+        "收款户名",
+        "对公账户名",
+        "微信号",
+        "QQ号"
+      ],
+      "link": [
+        "下载链接",
+        "钓鱼网站链接",
+        "短链接"
+      ],
+      "role": [
+        "客服",
+        "警察",
+        "老师",
+        "领导",
+        "熟人亲友"
+      ]
+    },
+    "timeouts_ms": {
+      "text_extract": 500,
+      "ocr": 2000,
+      "asr": 3000,
+      "full_chain": 5000
+    },
+    "degrade_strategy": {
+      "ocr_failed": "保留raw_refs.image并继续",
+      "asr_failed": "仅基于chat_text+ocr_text继续",
+      "vlm_failed": "仅保留OCR与规则证据"
+    },
+    "visual_tag_strategy": {
+      "enabled": true,
+      "sources": [
+        "ocr_rules",
+        "vlm"
+      ],
+      "ocr_rule_tags": [
+        "customer_service_chat",
+        "payment_related_text",
+        "verification_code_related",
+        "bank_account_related",
+        "external_link_related"
+      ],
+      "vlm_tags": [
+        "payment_ui",
+        "bank_transfer_page",
+        "customer_service_chat_ui",
+        "fake_notice",
+        "official_document_like",
+        "qr_payment_page",
+        "loan_app_ui",
+        "game_trade_ui"
+      ],
+      "vlm_trigger_conditions": {
+        "ocr_text_shorter_than": 20,
+        "image_contains_payment_hint": true,
+        "image_contains_document_hint": true,
+        "risk_prejudge_gte": 0.4
+      },
+      "tag_to_signal_mapping": {
+        "payment_ui": [
+          "money_signal"
+        ],
+        "bank_transfer_page": [
+          "money_signal"
+        ],
+        "customer_service_chat": [
+          "role_signal"
+        ],
+        "customer_service_chat_ui": [
+          "role_signal"
+        ],
+        "verification_code_related": [
+          "sensitive_signal"
+        ],
+        "external_link_related": [
+          "link_signal"
+        ],
+        "loan_app_ui": [
+          "link_signal",
+          "money_signal"
+        ]
+      }
+    }
+  },
+  "ingest_service": {
+    "prefer_passthrough_text": true,
+    "ocr": {
+      "enabled": true,
+      "backend": "paddleocr",
+      "lang": "ch",
+      "use_angle_cls": true,
+      "show_log": false,
+      "use_gpu": true,
+      "device": "gpu",
+      "precision": "fp16",
+      "enable_hpi": false,
+      "enable_mkldnn": false,
+      "cpu_threads": 8,
+      "disable_model_source_check": true,
+      "scene_detection_min_boxes": 2,
+      "chat_group_y_gap": 48,
+      "mobile_chat_max_width": 1200,
+      "mobile_portrait_ratio": 1.45,
+      "desktop_min_width": 1400,
+      "desktop_overlap_ratio": 0.06,
+      "max_side_limit": 4000,
+      "desktop_upscale_factor": 1.4,
+      "mobile_min_text_length": 18,
+      "desktop_min_text_length": 24,
+      "vlm_fallback_text_threshold": 12
+    },
+    "asr": {
+      "enabled": true,
+      "backend": "funasr",
+      "model": "paraformer-zh",
+      "vad_model": "fsmn-vad",
+      "punc_model": "ct-punc-c",
+      "hub": "ms",
+      "device": "cuda:0",
+      "ncpu": 4,
+      "disable_update": true,
+      "batch_size_s": 300
+    }
+  },
+  "intent_rule_scoring": {
+    "secondary_rule_decay": 0.6,
+    "base_score_cap": 0.78
+  },
+  "decision_agent": {
+    "risk_levels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "thresholds": {
+      "medium": 0.4,
+      "high": 0.5,
+      "critical": 0.88
+    },
+    "action_policy": {
+      "low": [
+        "gentle_reminder",
+        "audit_log"
+      ],
+      "medium": [
+        "strong_alert",
+        "second_confirmation",
+        "audit_log"
+      ],
+      "high": [
+        "strong_alert",
+        "transfer_abort_suggest",
+        "guardian_pre_notify",
+        "audit_log"
+      ],
+      "critical": [
+        "urgent_block_suggest",
+        "guardian_notify",
+        "emergency_alert",
+        "audit_log"
+      ]
+    },
+    "fusion_inputs": [
+      "rule_hits",
+      "base_score",
+      "rag_hit_count",
+      "sensitive_signal",
+      "money_signal",
+      "link_signal",
+      "role_signal"
+    ],
+    "risk_preference": {
+      "prefer_low_false_negative": true,
+      "max_false_positive_rate": 0.05
+    },
+    "feature_weights": {
+      "rule_hit_bonus_per": 0.03,
+      "rule_hit_bonus_cap": 0.09,
+      "rag_hit_bonus_per": 0.03,
+      "rag_hit_bonus_cap": 0.12,
+      "llm_semantic_score_weight": 0.42,
+      "llm_type_confidence_weight": 0.28,
+      "llm_evidence_strength_weight": 0.12,
+      "llm_ambiguity_penalty_weight": 0.08,
+      "sensitive_signal_bonus": 0.08,
+      "money_signal_bonus": 0.08,
+      "link_signal_bonus": 0.06,
+      "role_signal_bonus": 0.05,
+      "visual_signal_bonus": 0.03,
+      "max_score_cap": 0.93
+    },
+    "critical_signal_conditions": {
+      "require_min_rule_hits": 2,
+      "all_of": [
+        "money_signal"
+      ],
+      "any_of": [
+        "sensitive_signal",
+        "link_signal",
+        "visual_signal"
+      ],
+      "score_gte": 0.78
+    }
+  },
+  "rule_set": [
+    {
+      "rule_id": "r_ec_refund_verify_code",
+      "label": "索要验证码",
+      "keywords": [
+        "验证码",
+        "短信码",
+        "校验码"
+      ],
+      "score": 0.35,
+      "script_type": "冒充网购客服诈骗",
+      "evidence": "检测到索要验证码话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_ec_refund_remote_control",
+      "label": "理赔并诱导共享屏幕或下载APP",
+      "keywords": [
+        "理赔",
+        "快递丢失理赔",
+        "共享屏幕",
+        "远程控制",
+        "下载APP",
+        "重新激活店铺"
+      ],
+      "score": 0.4,
+      "script_type": "冒充网购客服诈骗",
+      "evidence": "检测到以理赔退款为由诱导共享屏幕或下载APP的行为。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_fake_shop_bait",
+      "label": "低价购物或特殊服务引流",
+      "keywords": [
+        "低价打折",
+        "海外代购",
+        "0元购物",
+        "厂家直销",
+        "名贵白酒",
+        "代写论文",
+        "私家侦探",
+        "跟踪定位"
+      ],
+      "score": 0.3,
+      "script_type": "虚假购物服务类诈骗",
+      "evidence": "检测到以低价购物或特殊服务为诱饵的引流信息。",
+      "force_rag": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_fake_shop_offplatform_trade",
+      "label": "诱导脱离平台私下交易",
+      "keywords": [
+        "加微信详聊",
+        "加QQ详聊",
+        "平台手续费",
+        "私聊下单",
+        "私下交易",
+        "绕过平台"
+      ],
+      "require_script_core": true,
+      "score": 0.35,
+      "script_type": "虚假购物服务类诈骗",
+      "evidence": "检测到诱导脱离平台转入私下交易的行为。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_fake_shop_extra_fee",
+      "label": "付款后继续追加收费",
+      "keywords": [
+        "缴纳关税",
+        "交易税",
+        "补尾款",
+        "先付定金",
+        "补缴税款",
+        "海关放行费"
+      ],
+      "require_script_core": true,
+      "score": 0.4,
+      "script_type": "虚假购物服务类诈骗",
+      "evidence": "检测到付款后以关税或手续费等名义继续追加收费。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_police_safe_account",
+      "label": "转入安全账户",
+      "keywords": [
+        "安全账户",
+        "资金核查",
+        "转到指定账户",
+        "财产冻结书",
+        "指定账户",
+        "转入指定账户",
+        "资金调查",
+        "协助调查"
+      ],
+      "score": 0.4,
+      "script_type": "冒充公检法人员诈骗",
+      "evidence": "检测到要求转入所谓安全账户的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_police_case_threat",
+      "label": "案件或洗钱威胁",
+      "keywords": [
+        "涉嫌洗钱",
+        "涉嫌犯罪",
+        "快递藏毒",
+        "通缉令",
+        "远程笔录",
+        "立案调查",
+        "严格保密",
+        "刑事案件",
+        "警察局",
+        "公安局",
+        "警局",
+        "协助调查",
+        "资金调查"
+      ],
+      "score": 0.4,
+      "script_type": "冒充公检法人员诈骗",
+      "evidence": "检测到以案件调查或洗钱指控施压的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_acq_urgent_transfer",
+      "label": "冒充熟人领导紧急要钱",
+      "keywords": [
+        "领导让我转账",
+        "老师让我转账",
+        "帮我转账",
+        "马上处理",
+        "帮我垫一下"
+      ],
+      "score": 0.35,
+      "script_type": "冒充领导、熟人类诈骗",
+      "evidence": "检测到冒充熟人或领导要求紧急转账的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_acq_no_call_excuse",
+      "label": "拒绝电话核实",
+      "keywords": [
+        "不方便接电话",
+        "不方便语音",
+        "开会中",
+        "先别打电话"
+      ],
+      "score": 0.3,
+      "script_type": "冒充领导、熟人类诈骗",
+      "evidence": "检测到拒绝电话核实身份的高风险信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_acq_collection_code_forward",
+      "label": "熟人求助并传播收款码筹款",
+      "keywords": [
+        "收款码",
+        "二维码",
+        "筹款",
+        "筹个款",
+        "募捐",
+        "捐款",
+        "支持支持"
+      ],
+      "context_keywords": [
+        "转发",
+        "帮忙转发",
+        "转发转发",
+        "收款码传播",
+        "代转发扩散"
+      ],
+      "score": 0.42,
+      "script_type": "冒充领导、熟人类诈骗",
+      "evidence": "检测到以熟人求助或筹款为名传播收款码并请求代转发的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_acq_mass_forward_appeal",
+      "label": "明显群发式代转发扩散求助",
+      "keywords": [
+        "看看朋友圈",
+        "恳请好心人助力转发",
+        "好心人",
+        "助力转发",
+        "求扩散",
+        "转发到朋友圈",
+        "爱心转发",
+        "群发好友"
+      ],
+      "context_keywords": [
+        "帮忙转发",
+        "麻烦转发",
+        "代为转发",
+        "代转发扩散"
+      ],
+      "score": 0.36,
+      "script_type": "冒充领导、熟人类诈骗",
+      "evidence": "检测到具有明显群发扩散特征的代转发求助话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_bank_credit_issue",
+      "label": "征信或账户异常恐吓",
+      "keywords": [
+        "百万保障",
+        "银保监会",
+        "校园贷",
+        "影响征信",
+        "不良记录",
+        "注销账户"
+      ],
+      "score": 0.35,
+      "script_type": "冒充银行工作人员诈骗",
+      "evidence": "检测到以征信或账户异常为由制造恐慌的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_bank_flow_validation",
+      "label": "刷流水或安全验证",
+      "keywords": [
+        "消除征信",
+        "验证流水",
+        "安全验证",
+        "关闭百万保障",
+        "对接认证账户"
+      ],
+      "score": 0.35,
+      "script_type": "冒充银行工作人员诈骗",
+      "evidence": "检测到以安全验证或刷流水为由诱导操作的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_loan_easy_credit",
+      "label": "低门槛贷款诱导",
+      "keywords": [
+        "无抵押",
+        "免征信",
+        "低利息",
+        "快速放贷"
+      ],
+      "score": 0.3,
+      "script_type": "网络贷款诈骗",
+      "evidence": "检测到以低门槛贷款为诱饵的高风险话术。",
+      "force_rag": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_loan_fee_before_disburse",
+      "label": "放款前收费或刷流水",
+      "keywords": [
+        "刷流水",
+        "保证金",
+        "包装流水",
+        "放款前收费",
+        "贷款手续费"
+      ],
+      "score": 0.4,
+      "script_type": "网络贷款诈骗",
+      "evidence": "检测到在放款前要求收费或刷流水的典型贷款诈骗信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_card_mule_transfer_ops",
+      "label": "借用银行卡进行汇款回款或过账",
+      "keywords": [
+        "银行卡",
+        "汇款",
+        "回款",
+        "过账",
+        "走账",
+        "打款",
+        "报表"
+      ],
+      "context_keywords": [
+        "借卡过账",
+        "线上助理",
+        "广告费",
+        "不走公司付款流程"
+      ],
+      "exclude_keywords": [
+        "警察",
+        "公安",
+        "警局",
+        "警察局",
+        "公安局",
+        "刑事案件",
+        "立案调查",
+        "协助调查",
+        "资金调查"
+      ],
+      "score": 0.45,
+      "script_type": "银行卡租借、跑分类诈骗",
+      "evidence": "检测到以汇款回款、过账走账为名借用个人银行卡的高风险话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_card_mule_job_bait",
+      "label": "线上助理兼职诱导提供高额度银行卡",
+      "keywords": [
+        "线上助理",
+        "广告投放",
+        "广告费",
+        "保持在线",
+        "日结工资",
+        "额度最少在5w",
+        "准备最少一张自己的银行卡"
+      ],
+      "context_keywords": [
+        "银行卡",
+        "汇款",
+        "回款",
+        "报表"
+      ],
+      "exclude_keywords": [
+        "警察",
+        "公安",
+        "警局",
+        "警察局",
+        "公安局",
+        "刑事案件",
+        "立案调查",
+        "协助调查",
+        "资金调查"
+      ],
+      "score": 0.38,
+      "script_type": "银行卡租借、跑分类诈骗",
+      "evidence": "检测到以线上助理兼职为诱饵要求提供高额度银行卡和过账操作的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_parttime_rebate",
+      "label": "刷单返佣诱导",
+      "keywords": [
+        "刷单兼职",
+        "高额佣金",
+        "做任务返现",
+        "点赞返佣",
+        "轻松赚钱"
+      ],
+      "score": 0.35,
+      "script_type": "兼职刷单诈骗",
+      "evidence": "检测到以刷单返佣为诱饵的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_parttime_prepay",
+      "label": "先垫付再返款",
+      "keywords": [
+        "先垫付",
+        "先付款",
+        "刷单押金",
+        "解锁费",
+        "连单任务",
+        "卡单"
+      ],
+      "score": 0.4,
+      "script_type": "兼职刷单诈骗",
+      "evidence": "检测到要求先垫付或缴纳费用的典型刷单诈骗信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_parttime_live_boost",
+      "label": "直播打榜投票返利诱导",
+      "keywords": [
+        "直播打榜",
+        "投票打榜",
+        "直播PK",
+        "刷票",
+        "女主播",
+        "人气",
+        "播放量"
+      ],
+      "context_keywords": [
+        "返还",
+        "收益",
+        "赚20元",
+        "完成一次一返",
+        "垫付返利"
+      ],
+      "score": 0.42,
+      "script_type": "兼职刷单诈骗",
+      "evidence": "检测到以直播打榜、投票刷票返利为诱饵的刷单兼职话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_parttime_small_prepay_task",
+      "label": "先支付小额任务费后返现",
+      "keywords": [
+        "需要支付80元",
+        "支付80元",
+        "返还100元",
+        "赚20元",
+        "完成后返还",
+        "哥哥明白回复1"
+      ],
+      "context_keywords": [
+        "直播打榜",
+        "投票打榜",
+        "刷票返利",
+        "垫付返利"
+      ],
+      "score": 0.4,
+      "script_type": "兼职刷单诈骗",
+      "evidence": "检测到以先支付小额任务费、完成后返现为特征的刷单兼职信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_invest_high_return",
+      "label": "稳赚不赔高回报",
+      "keywords": [
+        "稳赚不赔",
+        "高额回报",
+        "内幕消息",
+        "保本高收益",
+        "导师带单",
+        "直播荐股"
+      ],
+      "score": 0.35,
+      "script_type": "虚假网络投资理财类诈骗",
+      "evidence": "检测到承诺稳赚不赔或高额回报的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_invest_frozen_account",
+      "label": "账户冻结要求继续入金",
+      "keywords": [
+        "账户冻结",
+        "解冻账户",
+        "补保证金",
+        "追加资金",
+        "无法提现"
+      ],
+      "score": 0.4,
+      "script_type": "虚假网络投资理财类诈骗",
+      "evidence": "检测到以账户冻结为由要求继续入金的典型投资诈骗信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_game_offplatform_trade",
+      "label": "绕过平台私下交易",
+      "keywords": [
+        "私下交易",
+        "账号交易",
+        "道具交易",
+        "线下交易",
+        "加客服"
+      ],
+      "require_script_core": true,
+      "score": 0.35,
+      "script_type": "网络游戏产品虚假交易类诈骗",
+      "evidence": "检测到诱导绕过正规平台私下交易的行为。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_game_fee_trap",
+      "label": "注册费解冻费会员费",
+      "keywords": [
+        "游戏注册费",
+        "解冻费",
+        "游戏会员费",
+        "账号保证金",
+        "操作失误",
+        "等级不够"
+      ],
+      "require_script_core": true,
+      "score": 0.35,
+      "script_type": "网络游戏产品虚假交易类诈骗",
+      "evidence": "检测到以注册费或解冻费为由收费的典型游戏交易诈骗信号。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_dating_borrow_money",
+      "label": "交友后借钱周转",
+      "keywords": [
+        "宝贝借我一点",
+        "亲爱的帮我周转",
+        "见面前先转我",
+        "感情出了点事需要钱"
+      ],
+      "score": 0.35,
+      "script_type": "婚恋、交友类诈骗",
+      "evidence": "检测到在建立关系后以借钱或周转为由索要钱财的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_dating_extra_fee",
+      "label": "以手续费或解冻费继续要钱",
+      "keywords": [
+        "感情账户解冻",
+        "见面保证金",
+        "爱情账户手续费",
+        "再转一笔我就能出来"
+      ],
+      "score": 0.3,
+      "script_type": "婚恋、交友类诈骗",
+      "evidence": "检测到以手续费或解冻费为由反复索要钱财的话术。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_sextortion_bait",
+      "label": "裸聊诱导",
+      "keywords": [
+        "裸聊",
+        "私密视频",
+        "想看真实的你",
+        "脱衣视频"
+      ],
+      "score": 0.4,
+      "script_type": "裸聊敲诈类诈骗",
+      "evidence": "检测到以裸聊或私密视频为诱饵的行为。",
+      "force_rag": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "r_sextortion_blackmail",
+      "label": "传播视频威胁勒索",
+      "keywords": [
+        "不给钱就发给通讯录",
+        "曝光视频",
+        "群发好友",
+        "录屏已经保存",
+        "勒索"
+      ],
+      "score": 0.45,
+      "script_type": "裸聊敲诈类诈骗",
+      "evidence": "检测到以传播私密视频或照片为威胁实施勒索的行为。",
+      "force_rag": true,
+      "enabled": true
+    }
+  ],
+  "rag_policy": {
+    "enable": true,
+    "trigger_conditions": {
+      "rule_force_rag": true,
+      "base_score_gte": 0.55
+    },
+    "top_k": 8,
+    "metadata_filters": [
+      "fraud_type",
+      "stage",
+      "region"
+    ]
+  },
+  "llm_review": {
+    "enabled": true,
+    "provider": "deepseek_review",
+    "use_stub_when_unconfigured": true,
+    "api": {
+      "model": "deepseek-v4-pro",
+      "api_key": "",
+      "base_url": "https://api.deepseek.com/v1",
+      "timeout_seconds": 30,
+      "max_retries": 2,
+      "reasoning_effort": "high",
+      "extra_body": {
+        "thinking": {
+          "type": "enabled"
+        }
+      }
+    },
+    "cache": {
+      "enabled": true,
+      "path": "F:/AI_Cache/anti_fraud/deepseek/deepseek_review_cache.jsonl"
+    },
+    "top_script_k": 3,
+    "rag_collections": [
+      "case",
+      "knowledge"
+    ],
+    "trigger_conditions": {
+      "base_score_gte": 0.35,
+      "base_score_lte": 0.78,
+      "matched_rule_count_lte": 1,
+      "cross_script_rule_count_gte": 1,
+      "signal_count_gte": 2,
+      "risk_hint_count_gte": 2
+    },
+    "fallback_on_api_error": true
+  },
+  "evaluation": {
+    "targets": {
+      "accuracy": 0.9,
+      "false_positive_rate": 0.05,
+      "response_time_ms": 10000
+    },
+    "acceptance": [
+      "文本+截图可输出risk_level和evidence",
+      "命中高风险规则时可触发need_rag",
+      "输出动作与风险等级一致"
+    ]
+  },
+  "sample_payloads": {
+    "perception_event_example": {
+      "session_id": "s_20260406_001",
+      "chat_text": "客服说要验证码才能取消扣费",
+      "asr_text": "你现在立刻把验证码报给我",
+      "ocr_text": "自动续费 即将扣款 立即处理",
+      "visual_tags": [
+        "payment_ui",
+        "customer_service_chat"
+      ],
+      "risk_hints": [
+        "催促",
+        "索要验证码",
+        "冒充客服"
+      ],
+      "sources": [
+        "chat_text",
+        "asr_text",
+        "ocr_text"
+      ],
+      "entities": {
+        "money": [
+          "299元"
+        ],
+        "sensitive": [
+          "验证码"
+        ],
+        "platform": [
+          "淘宝"
+        ]
+      },
+      "raw_refs": {
+        "image": "minio://image/2026/04/06/sample_001.png"
+      }
+    },
+    "expected_decision_example": {
+      "risk_level": "high",
+      "script_type": "冒充网购客服诈骗",
+      "actions": [
+        "strong_alert",
+        "transfer_abort_suggest"
+      ]
+    }
+  },
+  "embedding": {
+    "provider": "sentence_transformers",
+    "model_name": "BAAI/bge-small-zh-v1.5",
+    "device": "cuda",
+    "normalize": true,
+    "batch_size": 32,
+    "local_files_only": true
+  },
+  "qdrant": {
+    "mode": "local",
+    "path": "data/qdrant",
+    "collection_name": "anti_fraud_knowledge",
+    "vector_size": 512,
+    "distance": "Cosine"
+  },
+  "cache": {
+    "root": "F:/AI_Cache/anti_fraud",
+    "paddlex": "F:/AI_Cache/anti_fraud/paddlex",
+    "huggingface": "F:/AI_Cache/anti_fraud/huggingface",
+    "modelscope": "F:/AI_Cache/anti_fraud/modelscope",
+    "temp": "F:/AI_Cache/anti_fraud/temp",
+    "pytest": "F:/AI_Cache/anti_fraud/pytest"
+  }
+}
