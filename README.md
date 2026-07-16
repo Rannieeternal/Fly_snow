@@ -1,4 +1,3 @@
-# Fly_snow
 # 反诈助手系统 — Anti-Fraud Assistant
 ---
 
